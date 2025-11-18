@@ -1,0 +1,58 @@
+/* src/app/components/crm-dashboard/crm-dashboard.component.css */
+.nav-pills .nav-link {
+  color: #6c757d;
+  font-weight: 500;
+  border-radius: 8px;
+  margin: 0 5px;
+  transition: all 0.3s ease;
+}
+
+.nav-pills .nav-link.active {
+  background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+  background-color: #f8f9fa;
+  color: #495057;
+}
+
+/* src/app/components/crm-dashboard/crm-dashboard.component.css */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.container-fluid {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+/* Prevenir layout shift */
+.card {
+  opacity: 0;
+  animation: cardFadeIn 0.5s ease forwards;
+}
+
+@keyframes cardFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Loading states */
+.skeleton-loader {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

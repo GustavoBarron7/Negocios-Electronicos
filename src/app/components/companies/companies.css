@@ -1,0 +1,79 @@
+/* src/app/components/companies/companies.component.css */
+.table th {
+  border-top: none;
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-group-sm .btn {
+  border-radius: 6px;
+  margin: 0 2px;
+}
+
+.modal {
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  border-radius: 12px;
+}
+
+/* Estilos adicionales para las tarjetas */
+.card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.list-group-item {
+  border: none;
+  padding: 0.5rem 0;
+  background: transparent;
+}
+
+.card-header {
+  padding-bottom: 0;
+}
+
+.card-footer {
+  padding-top: 0;
+}
+
+/* Asegurar que el texto se trunque correctamente */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .col-md-6 {
+    margin-bottom: 1rem;
+  }
+}
+
+/* En tu archivo companies.css */
+.contract-item {
+  background-color: #f8f9fa;
+  border-left: 4px solid #007bff !important;
+}
+
+.contract-item.expired {
+  border-left-color: #dc3545 !important;
+}
+
+.invoice-item {
+  background-color: #fff;
+  font-size: 0.8rem;
+}
+
+.modal {
+  transition: all 0.3s ease;
+}

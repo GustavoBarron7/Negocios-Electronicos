@@ -1,0 +1,185 @@
+
+<div class="container mt-4">
+
+  <!-- 🔍 Filtros + Botones -->
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+
+    <!-- Filtros -->
+    <div class="d-flex flex-wrap gap-2">
+      <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" class="form-control w-auto"
+        placeholder="Buscar vendedor...">
+
+      <select [(ngModel)]="roleFilter" (change)="applyFilters()" class="form-select w-auto">
+        <option value="">Todos los roles</option>
+        <option value="account_manager">Account Manager</option>
+        <option value="sales_representative">Sales Representative</option>
+        <option value="sales_director">Sales Director</option>
+      </select>
+
+      <select [(ngModel)]="statusFilter" (change)="applyFilters()" class="form-select w-auto">
+        <option value="">Todos los estados</option>
+        <option value="active">Activo</option>
+        <option value="inactive">Inactivo</option>
+      </select>
+    </div>
+
+    <!-- Botones -->
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary" (click)="openModal()">
+        <i class="fas fa-plus me-1"></i> Nuevo Vendedor
+      </button>
+
+      <button class="btn btn-success" (click)="fileInput.click()">
+        <i class="fas fa-file-excel me-1"></i> Importar Excel
+      </button>
+
+      <button class="btn btn-danger" (click)="clearSellers()">
+        <i class="fas fa-trash-alt me-1"></i> Limpiar Todo
+      </button>
+
+      <input type="file" #fileInput (change)="onExcelImport($event)" accept=".xlsx, .xls" style="display:none">
+    </div>
+
+  </div>
+
+ 
+
+  <!-- 📋 Tabla de vendedores -->
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>Foto</th>
+          <th>Nombre</th>
+          <th>Contacto</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let seller of filteredSellers">
+          <td>
+            <img [src]="seller.profilePicture || 'https://via.placeholder.com/60'"
+                 alt="Foto"
+                 class="rounded-circle"
+                 width="60"
+                 height="60">
+          </td>
+          <td>{{ seller.firstName }} {{ seller.lastName }}</td>
+          <td>
+            <div>{{ seller.email }}</div>
+            <div>{{ seller.phone }}</div>
+          </td>
+          <td>
+            <span class="badge bg-info text-dark">{{ seller.role }}</span>
+          </td>
+          <td>
+            <span [ngClass]="{
+              'badge bg-success': seller.status === 'active',
+              'badge bg-secondary': seller.status === 'inactive'
+            }">
+              {{ seller.status === 'active' ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-warning me-2" (click)="openModal(seller)">
+              ✏️ Editar
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="deleteSeller(seller.id)">
+              🗑️ Eliminar
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredSellers.length === 0">
+          <td colspan="6" class="text-muted">No hay vendedores registrados</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 💬 Modal de agregar/editar -->
+  <div class="modal fade show d-block" *ngIf="showModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ isEditing ? 'Editar Vendedor' : 'Nuevo Vendedor' }}
+          </h5>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+
+        <div class="modal-body">
+          <form (ngSubmit)="saveSeller()" autocomplete="off">
+
+            <div class="row g-3">
+
+              <div class="col-md-4 text-center">
+                <img [src]="newSeller.profilePicture || 'https://via.placeholder.com/120'"
+                     alt="Foto de perfil"
+                     class="rounded-circle mb-2"
+                     width="120" height="120">
+                <input type="file" (change)="onProfilePictureChange($event)" class="form-control mt-2">
+              </div>
+
+              <div class="col-md-8">
+                <div class="mb-2">
+                  <label>Nombre</label>
+                  <input type="text" [(ngModel)]="newSeller.firstName" name="firstName" class="form-control" required>
+                </div>
+
+                <div class="mb-2">
+                  <label>Apellido</label>
+                  <input type="text" [(ngModel)]="newSeller.lastName" name="lastName" class="form-control" required>
+                </div>
+
+                <div class="mb-2">
+                  <label>Email</label>
+                  <input type="email" [(ngModel)]="newSeller.email" name="email" class="form-control" required>
+                </div>
+
+                <div class="mb-2">
+                  <label>Teléfono</label>
+                  <input type="text" [(ngModel)]="newSeller.phone" name="phone" class="form-control">
+                </div>
+
+                <div class="mb-2">
+                  <label>Rol</label>
+                  <select [(ngModel)]="newSeller.role" name="role" class="form-select">
+                    <option value="account_manager">Account Manager</option>
+                    <option value="sales_representative">Sales Representative</option>
+                    <option value="sales_director">Sales Director</option>
+                  </select>
+                </div>
+
+                <div class="mb-2">
+                  <label>Estado</label>
+                  <select [(ngModel)]="newSeller.status" name="status" class="form-select">
+                    <option value="active">Activo</option>
+                    <option value="inactive">Inactivo</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-end mt-3">
+              <button type="submit" class="btn btn-success me-2">
+                💾 Guardar
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="closeModal()">
+                ❌ Cancelar
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fondo del modal -->
+  <div class="modal-backdrop fade show" *ngIf="showModal"></div>
+
+</div>
